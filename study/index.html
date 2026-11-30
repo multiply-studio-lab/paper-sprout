@@ -120,7 +120,7 @@ footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
 <main id="app" aria-live="polite"><p class="muted">Loading…</p></main>
 <footer>
   <p>Free study tool by Paper Sprout. Beginner words (TOPIK I level) in the same 25 themes as <i>500 Korean Words Workbook for Beginners</i>. Audio is AI-generated (Google Gemini) and checked by a second AI listener; if a clip is missing, your device's Korean voice is used. Your progress is saved only in this browser.</p>
-  <p><a href="../">Paper Sprout home</a> · <a href="../free/">Free printable worksheets</a> · <a href="../blog/">Blog</a></p>
+  <p><a href="../">Paper Sprout home</a> · <a href="words/">Free word lists with audio</a> · <a href="../free/">Free printable worksheets</a> · <a href="../blog/">Blog</a></p>
 </footer>
 
 <script>
@@ -136,7 +136,9 @@ let S=Object.assign(DEF(),store.get()||{});
 S.w=S.w||{};S.doneDays=S.doneDays||{};S.introduced=S.introduced||{};
 const save=()=>store.set(S);
 const FREE_UNITS=5,TOKEN="b5-a663ebe2";
-try{const q=new URLSearchParams(location.search);if(q.get("k")===TOKEN){S.unlocked=true;store.set(S);history.replaceState(null,"",location.pathname)}}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.get("k")===TOKEN){S.unlocked=true;store.set(S)}
+  const u=q.get("u");if(u!==null&&/^\d+$/.test(u)&&+u<25&&(S.unlocked||+u<FREE_UNITS)){S.unit=+u;store.set(S)}
+  if(q.toString())history.replaceState(null,"",location.pathname)}catch(e){}
 const locked=w=>!S.unlocked&&w.u>=FREE_UNITS;
 const lockedU=u=>!S.unlocked&&u>=FREE_UNITS;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
