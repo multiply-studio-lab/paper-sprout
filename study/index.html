@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Learn 500 Korean Words Free — 10-Minute Daily Practice with Audio | Paper Sprout</title>
-<meta name="description" content="Free Korean vocabulary trainer for beginners: 500 essential words with native-style audio, example sentences and spaced repetition. 10 minutes a day, no sign-up.">
+<title>Learn Korean Words Free — 10-Minute Daily Practice with Audio | Paper Sprout</title>
+<meta name="description" content="Free Korean vocabulary trainer for beginners: 100 essential words free (all 500 with the Paper Sprout workbook), with audio, example sentences and spaced repetition. 10 minutes a day, no sign-up.">
 <link rel="canonical" href="https://multiply-studio-lab.github.io/paper-sprout/study/">
-<meta property="og:title" content="Learn 500 Korean Words — free 10-minute daily practice">
+<meta property="og:title" content="Learn Korean words — free 10-minute daily practice with audio">
 <meta property="og:description" content="Listen, recall and build Korean words with spaced repetition. No sign-up.">
 <meta name="theme-color" content="#3f7d4e">
 <style>
@@ -119,7 +119,7 @@ footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:va
 </div>
 <main id="app" aria-live="polite"><p class="muted">Loading…</p></main>
 <footer>
-  <p>Free study tool by Paper Sprout. 500 beginner words (TOPIK I level) in the same 25 themes as <i>500 Korean Words Workbook for Beginners</i>. Audio is AI-generated (Google Gemini) and checked by a second AI listener; if a clip is missing, your device's Korean voice is used. Your progress is saved only in this browser.</p>
+  <p>Free study tool by Paper Sprout. Beginner words (TOPIK I level) in the same 25 themes as <i>500 Korean Words Workbook for Beginners</i>. Audio is AI-generated (Google Gemini) and checked by a second AI listener; if a clip is missing, your device's Korean voice is used. Your progress is saved only in this browser.</p>
   <p><a href="../">Paper Sprout home</a> · <a href="../free/">Free printable worksheets</a> · <a href="../blog/">Blog</a></p>
 </footer>
 
@@ -131,10 +131,14 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(
              set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 const DAY=86400000;
 const INTERVALS=[0,1,3,7,14,30,60]; // days for box 1..6
-const DEF=()=>({w:{},newPerDay:8,auto:true,streak:0,lastDay:"",doneDays:{},unit:-1,introduced:{}});
+const DEF=()=>({unlocked:false,w:{},newPerDay:8,auto:true,streak:0,lastDay:"",doneDays:{},unit:-1,introduced:{}});
 let S=Object.assign(DEF(),store.get()||{});
 S.w=S.w||{};S.doneDays=S.doneDays||{};S.introduced=S.introduced||{};
 const save=()=>store.set(S);
+const FREE_UNITS=5,TOKEN="b5-a663ebe2";
+try{const q=new URLSearchParams(location.search);if(q.get("k")===TOKEN){S.unlocked=true;store.set(S);history.replaceState(null,"",location.pathname)}}catch(e){}
+const locked=w=>!S.unlocked&&w.u>=FREE_UNITS;
+const lockedU=u=>!S.unlocked&&u>=FREE_UNITS;
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dayNum=s=>{const [y,m,d]=s.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/DAY)};
 
@@ -170,8 +174,8 @@ function counts(){let learned=0,mastered=0;for(const w of W){const s=st(w);if(s&
 function dueList(){return W.filter(due)}
 function spread(a){const out=[];for(let u=0;u<UNITS.length;u++){const g=a.filter(w=>w.u===u);g.forEach((w,k)=>{if(k%2===0)out.push(w)});g.forEach((w,k)=>{if(k%2===1)out.push(w)})}return out}
 function nextNew(n){
-  let pool=spread(W.filter(w=>!st(w)));
-  if(S.unit>=0){const u=pool.filter(w=>w.u===S.unit);if(u.length)pool=u.concat(pool.filter(w=>w.u!==S.unit))}
+  let pool=spread(W.filter(w=>!st(w)&&!locked(w)));
+  if(S.unit>=0&&!lockedU(S.unit)){const u=pool.filter(w=>w.u===S.unit);if(u.length)pool=u.concat(pool.filter(w=>w.u!==S.unit))}
   return pool.slice(0,n);
 }
 function newLeftToday(){return Math.max(0,S.newPerDay-(S.introduced[today()]||0))}
@@ -210,7 +214,7 @@ function render(){({home:viewHome,units:viewUnits,listen:viewListen,settings:vie
 function streakNow(){const t=dayNum(today());if(!S.lastDay)return 0;const g=t-dayNum(S.lastDay);return g<=1?S.streak:0}
 
 function viewHome(){
-  const c=counts(),dl=dueList(),nl=Math.min(newLeftToday(),W.filter(w=>!st(w)).length);
+  const c=counts(),dl=dueList(),nl=Math.min(newLeftToday(),W.filter(w=>!st(w)&&!locked(w)).length);const cap=S.unlocked?500:FREE_UNITS*20;
   const doneToday=!!S.doneDays[today()];
   const unitName=S.unit>=0?UNITS[S.unit]:"Book order";
   const nothing=!dl.length&&!nl;
@@ -224,15 +228,16 @@ function viewHome(){
       ${nl?`<span class="pill">${nl} new words</span>`:""}
       ${dl.length?`<span class="pill rev">${dl.length} to review</span>`:""}
       ${nothing?`<span class="pill">All caught up</span>`:""}
+      ${!S.unlocked&&!W.some(w=>!st(w)&&!locked(w))?`<span class="pill rev">All 100 free words started 🎉</span>`:""}
     </div>
     <p class="small muted">New words from: <b>${esc(unitName)}</b> · about ${Math.max(3,Math.round((nl*1.2+Math.min(dl.length,40)*.25)))} min</p>
     <button class="big-btn" id="go" ${nothing?"disabled":""}>${c.learned===0?"Start lesson 1":"Start"}</button>
-    ${nothing&&W.some(w=>!st(w))?`<button class="ghost" id="more">Learn ${S.newPerDay} more words</button>`:""}
+    ${nothing&&W.some(w=>!st(w)&&!locked(w))?`<button class="ghost" id="more">Learn ${S.newPerDay} more words</button>`:""}
     ${c.learned>0?`<button class="ghost" id="weak">Practise my weakest words</button>`:""}
   </div>
   <div class="card">
-    <div style="display:flex;justify-content:space-between"><b>Your progress</b><span class="small muted">${c.learned} / 500</span></div>
-    <div class="bar" style="margin-top:8px"><i style="width:${c.learned/5}%"></i></div>
+    <div style="display:flex;justify-content:space-between"><b>Your progress</b><span class="small muted">${c.learned} / ${cap}${S.unlocked?"":" free"}</span></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,c.learned/cap*100)}%"></i></div>
     <div class="stats">
       <div class="stat"><b>${streakNow()}</b><span>day streak</span></div>
       <div class="stat"><b>${c.learned}</b><span>words learned</span></div>
@@ -248,10 +253,11 @@ function viewHome(){
       <li><b>Write</b> today's words by hand. Writing makes them stick.</li>
     </ol>
   </div>
-  <div class="card book">
+  ${S.unlocked?`<div class="card book"><div class="cv">500 Korean Words Workbook</div><div><b>All 500 words unlocked ✓</b><br><span class="small muted">Thank you for learning with the workbook. Learn a word here, then write it by hand in your book.</span></div></div>`
+  :`<div class="card book">
     <div class="cv">500 Korean Words Workbook</div>
-    <div><b>Practise writing these words by hand</b><br><span class="small muted">The same 500 words and sentences as a printed workbook with tracing boxes, 25 theme reviews and answer keys. <i>500 Korean Words Workbook for Beginners</i> by Paper Sprout, coming to Amazon.</span></div>
-  </div>`;
+    <div><b>100 words free · all 500 with the workbook</b><br><span class="small muted">Themes 1–5 are free for everyone. Themes 6–25 unlock for owners of <i>500 Korean Words Workbook for Beginners</i> (Paper Sprout): scan the QR code on the bonus page near the end of the book and tap “Open the study app”. The workbook adds tracing boxes for every word, 25 theme reviews and answer keys.</span></div>
+  </div>`}`;
   $("#go")&&($("#go").onclick=()=>startSession(false));
   $("#more")&&($("#more").onclick=()=>{S.introduced[today()]=(S.introduced[today()]||0)-S.newPerDay;save();startSession(false)});
   $("#weak")&&($("#weak").onclick=()=>startWeak());
@@ -446,13 +452,17 @@ let openUnit=-1;
 function lvl(w){const s=st(w);if(!s)return`<span class="lvl">new</span>`;const n=["new","learning","learning","good","good","strong","strong"][s.box];return`<span class="lvl l${s.box}">${n}</span>`}
 function viewUnits(){
   if(openUnit>=0)return viewUnit(openUnit);
-  $("#app").innerHTML=`<div class="card"><h2>25 themes · 500 words</h2><p class="small muted">Same themes and order as the workbook. Tap a theme to see and hear its words, or choose it for your next new words.</p>
+  $("#app").innerHTML=`<div class="card"><h2>25 themes · 500 words</h2><p class="small muted">Same themes and order as the workbook. Tap a theme to see and hear its words, or choose it for your next new words.${S.unlocked?"":" Themes 1–5 are free; 🔒 themes unlock with the workbook (QR code near the end of the book)."}</p>
   ${UNITS.map((u,i)=>{const ws=W.filter(w=>w.u===i);const l=ws.filter(w=>st(w)).length;
-   return`<button class="unit" data-u="${i}"><span class="num">${i+1}</span><span class="t"><b>${esc(u)}</b><div class="bar"><i style="width:${l/ws.length*100}%"></i></div></span><span class="small muted">${l}/${ws.length}</span></button>`}).join("")}</div>`;
+   return`<button class="unit" data-u="${i}"><span class="num">${lockedU(i)?"🔒":i+1}</span><span class="t"><b>${esc(u)}</b><div class="bar"><i style="width:${l/ws.length*100}%"></i></div></span><span class="small muted">${l}/${ws.length}</span></button>`}).join("")}</div>`;
   document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>{openUnit=+b.dataset.u;render()});
 }
 function viewUnit(u){
   const ws=W.filter(w=>w.u===u);
+  if(lockedU(u)){$("#app").innerHTML=`<div class="card"><button class="x" id="back" style="padding:0 0 8px">← All themes</button>
+   <h2>🔒 ${u+1}. ${esc(UNITS[u])}</h2><p class="muted">This theme is part of the full 500-word course for owners of <i>500 Korean Words Workbook for Beginners</i>. Scan the QR code on the bonus page near the end of your book and tap “Open the study app” — all 25 themes unlock on that device.</p>
+   <p class="small muted">Preview: ${ws.slice(0,3).map(w=>esc(w.k)+" ("+esc(w.e)+")").join(", ")} …</p></div>`;
+   $("#back").onclick=()=>{openUnit=-1;render()};return}
   $("#app").innerHTML=`<div class="card"><button class="x" id="back" style="padding:0 0 8px">← All themes</button>
    <h2>${u+1}. ${esc(UNITS[u])}</h2>
    <button class="big-btn" id="pick">${S.unit===u?"✓ Next new words come from here":"Learn new words from this theme"}</button>
@@ -472,7 +482,7 @@ function viewListen(){
    <label class="small muted" for="src">Words to play</label>
    <select id="src" style="width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin:4px 0 10px">
      <option value="learned" ${def==="learned"?"selected":""} ${learned.length?"":"disabled"}>My words (${learned.length})</option>
-     ${UNITS.map((u,i)=>`<option value="${i}" ${def===String(i)?"selected":""}>${i+1}. ${esc(u)}</option>`).join("")}
+     ${UNITS.map((u,i)=>`<option value="${i}" ${def===String(i)?"selected":""} ${lockedU(i)?"disabled":""}>${lockedU(i)?"🔒 ":""}${i+1}. ${esc(u)}</option>`).join("")}
    </select>
    <button class="big-btn" id="lp">▶ Play</button>
    <div class="center" id="lv" style="min-height:190px;padding:14px 0 0"></div></div>`;
