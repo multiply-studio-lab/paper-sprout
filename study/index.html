@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Learn 500 Korean Words Free — 10-Minute Daily Practice with Audio | Paper Sprout</title>
+<meta name="description" content="Free Korean vocabulary trainer for beginners: 500 essential words with native-style audio, example sentences and spaced repetition. 10 minutes a day, no sign-up.">
+<link rel="canonical" href="https://multiply-studio-lab.github.io/paper-sprout/study/">
+<meta property="og:title" content="Learn 500 Korean Words — free 10-minute daily practice">
+<meta property="og:description" content="Listen, recall and build Korean words with spaced repetition. No sign-up.">
+<meta name="theme-color" content="#3f7d4e">
+<style>
+:root{--ink:#1d2a22;--muted:#5b6b60;--paper:#fbf8f1;--leaf:#3f7d4e;--leaf-d:#2f5f3b;--leaf-soft:#e3efe4;--line:#d9d3c4;--card:#fff;--bad:#b4442f;--bad-soft:#f8e4df;--gold:#c99a2e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--leaf)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);font-size:17px}
+.brand span{color:var(--leaf)}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:none;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:14px}
+.tabs button[aria-current="true"]{background:var(--leaf-soft);color:var(--leaf-d);font-weight:700}
+main{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 14px}
+h1{font-size:24px;margin:4px 0 6px;line-height:1.25}
+h2{font-size:18px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.big-btn{display:block;width:100%;border:0;border-radius:14px;background:var(--leaf);color:#fff;font-weight:700;font-size:18px;padding:16px;margin-top:8px}
+.big-btn:active{background:var(--leaf-d)}
+.big-btn:disabled{background:#a9b8ad}
+.ghost{display:block;width:100%;border:1.5px solid var(--leaf);background:transparent;color:var(--leaf-d);border-radius:14px;font-weight:700;padding:13px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--muted)}
+.bar{height:10px;background:#ece7da;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf);width:0}
+.plan{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.pill{background:var(--leaf-soft);color:var(--leaf-d);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600}
+.pill.rev{background:#f3ead2;color:#7a5b12}
+/* session */
+.sess-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sess-head .bar{flex:1}
+.x{border:0;background:none;font-size:22px;color:var(--muted);padding:4px 8px}
+.kind{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ko{font-size:46px;font-weight:700;line-height:1.2;margin:8px 0;word-break:keep-all}
+.ko.mid{font-size:30px}
+.en{font-size:22px;font-weight:600}
+.pos{font-size:13px;color:var(--muted)}
+.ex{background:var(--paper);border-radius:12px;padding:12px 14px;margin-top:14px}
+.ex .k{font-size:19px;word-break:keep-all}
+.ex .k mark{background:#fff0bf;color:inherit;border-radius:3px;padding:0 2px}
+.ex .e{color:var(--muted);font-size:15px}
+.say{border:0;background:var(--leaf-soft);color:var(--leaf-d);border-radius:50%;width:52px;height:52px;font-size:22px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.say.sm{width:38px;height:38px;font-size:16px}
+.say.huge{width:88px;height:88px;font-size:36px}
+.say:active{transform:scale(.95)}
+.center{text-align:center}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font-size:18px;display:flex;gap:10px;align-items:center;min-height:56px;word-break:keep-all}
+.opt .n{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.opt.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.opt.ko-opt{font-size:24px;font-weight:600}
+.slots{display:flex;gap:8px;justify-content:center;min-height:64px;margin:16px 0 8px;flex-wrap:wrap}
+.slot{width:58px;height:58px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;background:#fff}
+.slot.f{border-style:solid;border-color:var(--leaf)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{width:58px;height:58px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:28px;font-weight:600}
+.chip:disabled{opacity:.25}
+.fb{margin-top:14px;border-radius:14px;padding:14px;display:none}
+.fb.ok{display:block;background:var(--leaf-soft)}
+.fb.no{display:block;background:var(--bad-soft)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+.self{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.self button{border:0;border-radius:14px;padding:14px;font-weight:700;font-size:16px}
+.self .again{background:var(--bad-soft);color:var(--bad)}
+.self .good{background:var(--leaf);color:#fff}
+.fb .big-btn{position:sticky;bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media (hover:none){.keys{display:none}}
+.reveal{border:1.5px dashed var(--leaf);background:#fff;color:var(--leaf-d);border-radius:14px;padding:16px;width:100%;font-weight:700;margin-top:16px}
+/* units */
+.unit{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.unit .num{width:34px;height:34px;border-radius:10px;background:var(--leaf-soft);color:var(--leaf-d);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.unit .t{flex:1}
+.unit .bar{height:6px;margin-top:4px}
+.wrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wrow .w{flex:1}
+.wrow .w b{font-size:19px}
+.lvl{font-size:11px;border-radius:10px;padding:1px 8px;background:#eee;color:#666;white-space:nowrap}
+.lvl.l1,.lvl.l2{background:#f3ead2;color:#7a5b12}
+.lvl.l3,.lvl.l4{background:var(--leaf-soft);color:var(--leaf-d)}
+.lvl.l5,.lvl.l6{background:var(--leaf);color:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px}
+.seg button[aria-pressed="true"]{border-color:var(--leaf);background:var(--leaf-soft);font-weight:700}
+label.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}
+.done-emoji{font-size:54px}
+.book{display:flex;gap:14px;align-items:center}
+.book .cv{width:64px;height:84px;border-radius:4px;background:#1f2a44;color:#fff;font-size:10px;padding:6px;flex:none;font-weight:700;line-height:1.2}
+.keys{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted)}
+@media (max-width:420px){.ko{font-size:40px}.tabs button{padding:8px 7px;font-size:13px}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="../">Paper <span>Sprout</span></a>
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="home" aria-current="true">Today</button>
+    <button data-tab="units">Words</button>
+    <button data-tab="listen">Listen</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</div>
+<main id="app" aria-live="polite"><p class="muted">Loading…</p></main>
+<footer>
+  <p>Free study tool by Paper Sprout. 500 beginner words (TOPIK I level) in the same 25 themes as <i>500 Korean Words Workbook for Beginners</i>. Audio is AI-generated (Google Gemini) and checked by a second AI listener; if a clip is missing, your device's Korean voice is used. Your progress is saved only in this browser.</p>
+  <p><a href="../">Paper Sprout home</a> · <a href="../free/">Free printable worksheets</a> · <a href="../blog/">Blog</a></p>
+</footer>
+
+<script>
+"use strict";
+/* ---------- storage (safe) ---------- */
+const KEY="ps_study_v1";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}},
+             set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const DAY=86400000;
+const INTERVALS=[0,1,3,7,14,30,60]; // days for box 1..6
+const DEF=()=>({w:{},newPerDay:8,auto:true,streak:0,lastDay:"",doneDays:{},unit:-1,introduced:{}});
+let S=Object.assign(DEF(),store.get()||{});
+S.w=S.w||{};S.doneDays=S.doneDays||{};S.introduced=S.introduced||{};
+const save=()=>store.set(S);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayNum=s=>{const [y,m,d]=s.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/DAY)};
+
+let DATA=null, W=[], UNITS=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const track=name=>{try{window.goatcounter&&window.goatcounter.count({path:"study-"+name,title:name,event:true})}catch(e){}};
+
+/* ---------- audio ---------- */
+let cur=null;
+function speakTTS(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="ko-KR";u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/ko/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function play(id,text){
+  try{if(cur){cur.pause()}speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  const a=new Audio("audio/"+id+".mp3");cur=a;let fell=false;
+  const fb=()=>{if(!fell&&cur===a){fell=true;speakTTS(text)}};
+  a.onerror=fb;a.play().catch(e=>{if(e&&e.name!=="AbortError")fb()});
+}
+const playWord=w=>play("w"+String(w.i).padStart(3,"0"),w.k);
+const playEx=w=>play("s"+String(w.i).padStart(3,"0"),w.x);
+
+/* ---------- SRS ---------- */
+const st=w=>S.w[w.i];
+function due(w){const s=st(w);return s&&s.box>0&&s.due<=dayNum(today())}
+function grade(w,ok){
+  const t=dayNum(today());let s=S.w[w.i]||{box:0,due:t,seen:0,wrong:0};
+  s.seen++;
+  if(ok){s.box=Math.min(6,(s.box||0)+1)}else{s.box=Math.max(1,(s.box||1)-2);s.wrong++}
+  s.due=ok?t+INTERVALS[s.box]:t+1;S.w[w.i]=s;save();
+}
+function counts(){let learned=0,mastered=0;for(const w of W){const s=st(w);if(s&&s.box>0)learned++;if(s&&s.box>=5)mastered++}return{learned,mastered}}
+function dueList(){return W.filter(due)}
+function spread(a){const out=[];for(let u=0;u<UNITS.length;u++){const g=a.filter(w=>w.u===u);g.forEach((w,k)=>{if(k%2===0)out.push(w)});g.forEach((w,k)=>{if(k%2===1)out.push(w)})}return out}
+function nextNew(n){
+  let pool=spread(W.filter(w=>!st(w)));
+  if(S.unit>=0){const u=pool.filter(w=>w.u===S.unit);if(u.length)pool=u.concat(pool.filter(w=>w.u!==S.unit))}
+  return pool.slice(0,n);
+}
+function newLeftToday(){return Math.max(0,S.newPerDay-(S.introduced[today()]||0))}
+
+/* ---------- distractors ---------- */
+function distract(w,field,n){
+  const same=shuffle(W.filter(x=>x.i!==w.i&&x.u===w.u&&x[field]!==w[field]));
+  const other=shuffle(W.filter(x=>x.i!==w.i&&x.u!==w.u&&x.p===w.p&&x[field]!==w[field]));
+  const out=[],seen=new Set([w[field]]);
+  for(const x of same.concat(other)){if(x.e===w.e||x.k===w.k||base(x.e)===base(w.e)||(w.av||[]).includes(x.i))continue;if(!seen.has(x[field])){seen.add(x[field]);out.push(x)}if(out.length>=n)break}
+  return out;
+}
+const base=e=>e.replace(/\s*\(.*?\)\s*/g,"").trim().toLowerCase();
+const syl=s=>Array.from(s.replace(/\s/g,""));
+
+/* ---------- exercises ---------- */
+function exercisesFor(w,isNew){
+  const s=st(w)||{box:0};const b=isNew?0:s.box;
+  const kinds=[];
+  if(b<=1)kinds.push("listen2en","ko2en");
+  if(b>=1&&b<=3)kinds.push("en2ko","listen2ko");
+  if(b>=2&&w.x.includes(w.k))kinds.push("cloze");
+  if(b>=2&&syl(w.k).length>=2&&syl(w.k).length<=5)kinds.push("build");
+  if(b>=3)kinds.push("recall");
+  let k2=S.auto?kinds:kinds.filter(k=>!k.startsWith("listen"));if(!k2.length)k2=["ko2en"];
+  return k2[Math.floor(Math.random()*k2.length)];
+}
+
+/* ---------- views ---------- */
+let tab="home";
+function setTab(t){document.querySelector("footer").style.display="";tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t));
+  stopListen();render();window.scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function render(){({home:viewHome,units:viewUnits,listen:viewListen,settings:viewSettings})[tab]()}
+
+function streakNow(){const t=dayNum(today());if(!S.lastDay)return 0;const g=t-dayNum(S.lastDay);return g<=1?S.streak:0}
+
+function viewHome(){
+  const c=counts(),dl=dueList(),nl=Math.min(newLeftToday(),W.filter(w=>!st(w)).length);
+  const doneToday=!!S.doneDays[today()];
+  const unitName=S.unit>=0?UNITS[S.unit]:"Book order";
+  const nothing=!dl.length&&!nl;
+  $("#app").innerHTML=`
+  <div class="card pop">
+    ${c.learned===0?`<h1>Learn 500 Korean words, 10 minutes a day</h1>
+    <p class="muted">Hear each word, see it in a sentence, then recall it at the right moment. Words you get wrong come back sooner; words you know wait longer. No sign-up.</p>
+    <p class="small muted">Can't read Hangul yet? Start with our <a href="../free/">free alphabet worksheets</a> or the <a href="../blog/hangul-stroke-order.html">Hangul guide</a>, then come back.</p>`
+    :`<h1>${doneToday&&nothing?"Done for today! 🌱":"Today's practice"}</h1>`}
+    <div class="plan">
+      ${nl?`<span class="pill">${nl} new words</span>`:""}
+      ${dl.length?`<span class="pill rev">${dl.length} to review</span>`:""}
+      ${nothing?`<span class="pill">All caught up</span>`:""}
+    </div>
+    <p class="small muted">New words from: <b>${esc(unitName)}</b> · about ${Math.max(3,Math.round((nl*1.2+Math.min(dl.length,40)*.25)))} min</p>
+    <button class="big-btn" id="go" ${nothing?"disabled":""}>${c.learned===0?"Start lesson 1":"Start"}</button>
+    ${nothing&&W.some(w=>!st(w))?`<button class="ghost" id="more">Learn ${S.newPerDay} more words</button>`:""}
+    ${c.learned>0?`<button class="ghost" id="weak">Practise my weakest words</button>`:""}
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between"><b>Your progress</b><span class="small muted">${c.learned} / 500</span></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${c.learned/5}%"></i></div>
+    <div class="stats">
+      <div class="stat"><b>${streakNow()}</b><span>day streak</span></div>
+      <div class="stat"><b>${c.learned}</b><span>words learned</span></div>
+      <div class="stat"><b>${c.mastered}</b><span>long-term</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="small" style="padding-left:18px;margin:0">
+      <li><b>Meet</b> a word: hear it, read it, see it in a real sentence.</li>
+      <li><b>Recall</b> it right away: pick the meaning, then the Korean.</li>
+      <li><b>Review</b> on the right day (1 → 3 → 7 → 14 → 30 days). Harder tasks as you improve: fill the sentence, build the word from syllables, say it from memory.</li>
+      <li><b>Write</b> today's words by hand. Writing makes them stick.</li>
+    </ol>
+  </div>
+  <div class="card book">
+    <div class="cv">500 Korean Words Workbook</div>
+    <div><b>Practise writing these words by hand</b><br><span class="small muted">The same 500 words and sentences as a printed workbook with tracing boxes, 25 theme reviews and answer keys. <i>500 Korean Words Workbook for Beginners</i> by Paper Sprout, coming to Amazon.</span></div>
+  </div>`;
+  $("#go")&&($("#go").onclick=()=>startSession(false));
+  $("#more")&&($("#more").onclick=()=>{S.introduced[today()]=(S.introduced[today()]||0)-S.newPerDay;save();startSession(false)});
+  $("#weak")&&($("#weak").onclick=()=>startWeak());
+}
+
+/* ---------- session engine ---------- */
+let Q=[],qi=0,total=0,stats={ok:0,no:0,newW:[]},answered=false;
+function startSession(){
+  const newW=nextNew(newLeftToday());
+  const rev=shuffle(dueList().sort((a,b)=>st(a).due-st(b).due).slice(0,40));
+  Q=[];
+  // new words: intro then quick check, in groups of 4
+  for(let g=0;g<newW.length;g+=4){
+    const grp=newW.slice(g,g+4);
+    grp.forEach(w=>Q.push({t:"intro",w}));
+    shuffle(grp).forEach(w=>Q.push({t:S.auto?"listen2en":"ko2en",w,isNew:true}));
+    shuffle(grp).forEach(w=>Q.push({t:"en2ko",w,isNew:true}));
+  }
+  const revQ=rev.map(w=>({t:exercisesFor(w,false),w}));
+  // interleave reviews
+  if(Q.length&&revQ.length){const out=[];let a=0,b=0;while(a<Q.length||b<revQ.length){for(let k=0;k<3&&a<Q.length;k++)out.push(Q[a++]);if(b<revQ.length)out.push(revQ[b++])}Q=out}else Q=Q.concat(revQ);
+  stats={ok:0,no:0,newW,firstTry:{},missed:{}};qi=0;total=Q.length;
+  if(!total){render();return}
+  track("start");next();
+}
+function startWeak(){
+  const pool=W.filter(w=>st(w)&&st(w).box>0).sort((a,b)=>(st(b).wrong-st(a).wrong)||(st(a).box-st(b).box)).slice(0,12);
+  Q=shuffle(pool).map(w=>({t:exercisesFor(w,false),w,extra:true}));
+  stats={ok:0,no:0,newW:[],firstTry:{},missed:{}};qi=0;total=Q.length;next();
+}
+function head(){return `<div class="sess-head"><button class="x" id="quit" aria-label="End session">✕</button><div class="bar"><i style="width:${Math.round(qi/Math.max(total,1)*100)}%"></i></div><span class="small muted">${qi}/${total}</span></div>`}
+function bindQuit(){$("#quit").onclick=()=>{if(confirm("End this session? Your answers so far are saved.")){const any=stats.ok+stats.no>=5;Q=[];document.querySelector("footer").style.display="";if(any)finishDay(false);render()}}}
+function next(){
+  answered=false;document.querySelector("footer").style.display=(qi<Q.length)?"none":"";
+  if(qi>=Q.length){return finish()}
+  const q=Q[qi];
+  ({intro:exIntro,listen2en:exChoice,ko2en:exChoice,en2ko:exChoice,listen2ko:exChoice,cloze:exCloze,build:exBuild,recall:exRecall})[q.t](q);
+  window.scrollTo(0,0);
+}
+function advance(){qi++;next()}
+function markHL(w){const x=esc(w.x),k=esc(w.k);return w.x.includes(w.k)?x.replace(k,"<mark>"+k+"</mark>"):x}
+
+function exIntro(q){const w=q.w;
+  $("#app").innerHTML=head()+`<div class="card pop center">
+   <div class="kind">New word</div>
+   <div class="ko">${esc(w.k)}</div>
+   <button class="say huge" id="sw" aria-label="Play word">🔊</button>
+   <div class="en" style="margin-top:10px">${esc(w.e)}</div><div class="pos">${esc(w.p)} · ${esc(UNITS[w.u])}</div>
+   <div class="ex" style="text-align:left"><div style="display:flex;gap:10px;align-items:center"><button class="say sm" id="se" aria-label="Play sentence">🔊</button><div class="k">${markHL(w)}</div></div><div class="e">${esc(w.xe)}</div></div>
+   <p class="small muted">Say it out loud twice, then continue.</p>
+   <button class="big-btn" id="nx">Got it</button></div><div class="keys">Space: play · Enter: next</div>`;
+  bindQuit();$("#sw").onclick=()=>playWord(w);$("#se").onclick=()=>playEx(w);$("#nx").onclick=advance;
+  if(S.auto)setTimeout(()=>playWord(w),150);
+  S.introduced[today()]=(S.introduced[today()]||0);
+  keyH=e=>{if(e.key===" "){e.preventDefault();playWord(w)}else if(e.key==="Enter")advance()};
+}
+
+function exChoice(q){const w=q.w,t=q.t;
+  const toKo=(t==="en2ko"||t==="listen2ko");
+  const field=toKo?"k":"e";
+  const opts=shuffle([w].concat(distract(w,field,3)));
+  let prompt="",kind="";
+  if(t==="listen2en"){kind="Listen · choose the meaning";prompt=`<button class="say huge" id="pw" aria-label="Play">🔊</button>`}
+  if(t==="ko2en"){kind="Choose the meaning";prompt=`<div class="ko">${esc(w.k)}</div>`}
+  if(t==="en2ko"){kind="Choose the Korean";prompt=`<div class="en" style="font-size:26px">${esc(w.e)}</div><div class="pos">${esc(w.p)}</div>`}
+  if(t==="listen2ko"){kind="Listen · choose what you hear";prompt=`<button class="say huge" id="pw" aria-label="Play">🔊</button>`}
+  $("#app").innerHTML=head()+`<div class="card pop"><div class="kind center">${kind}</div><div class="center">${prompt}</div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt ${toKo?"ko-opt":""}" data-i="${o.i}"><span class="n">${i+1}</span>${esc(o[field])}</button>`).join("")}</div>
+    <div class="fb" id="fb"></div></div><div class="keys">1–4: answer · Space: play · Enter: next</div>`;
+  bindQuit();
+  const pw=$("#pw");if(pw){pw.onclick=()=>playWord(w);if(S.auto||true)setTimeout(()=>playWord(w),150)}
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(q,+b.dataset.i===w.i,b));
+  keyH=e=>{if(!answered&&/^[1-4]$/.test(e.key)){document.querySelectorAll(".opt")[+e.key-1].click()}else if(e.key===" "){e.preventDefault();playWord(w)}else if(e.key==="Enter"&&answered)advance()};
+}
+
+function answer(q,ok,btn){
+  if(answered)return;answered=true;const w=q.w;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(+b.dataset.i===w.i)b.classList.add("ok")});
+  if(btn&&!ok)btn.classList.add("no");
+  record(q,ok);
+  showFb(w,ok);
+}
+function retries(w){stats.rt=stats.rt||{};stats.rt[w.i]=(stats.rt[w.i]||0)+1;return stats.rt[w.i]<=2}
+function record(q,ok){
+  const w=q.w;
+  if(ok)stats.ok++;else{stats.no++;stats.missed[w.i]=1}
+  if(q.isNew){ // first time: put into box 1 after its last check; wrong → retry later in session
+    if(!ok&&retries(w)){Q.splice(Math.min(Q.length,qi+4),0,{t:q.t,w,isNew:true});total=Q.length}
+    if(q.t==="en2ko"||!ok){if(!S.w[w.i]){S.w[w.i]={box:1,due:dayNum(today())+1,seen:1,wrong:ok?0:1};S.introduced[today()]=(S.introduced[today()]||0)+1;save()}else if(!ok){S.w[w.i].wrong++;save()}}
+  }else{
+    if(stats.firstTry[w.i]===undefined){stats.firstTry[w.i]=ok;if(!q.extra||!ok)grade(w,ok)}
+    if(!ok&&retries(w)){Q.splice(Math.min(Q.length,qi+4),0,{t:(q.t==="recall"?"en2ko":q.t),w,retry:true,extra:q.extra});total=Q.length}
+  }
+}
+function showFb(w,ok){
+  const fb=$("#fb");fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=`<b>${ok?"Correct!":"Not quite — remember this one"}</b>
+   <div style="display:flex;gap:10px;align-items:center"><button class="say sm" id="fw" aria-label="Play word">🔊</button><span style="font-size:22px;font-weight:700">${esc(w.k)}</span><span>= ${esc(w.e)}</span></div>
+   <div class="ex"><div style="display:flex;gap:10px;align-items:center"><button class="say sm" id="fe" aria-label="Play sentence">🔊</button><div class="k">${markHL(w)}</div></div><div class="e">${esc(w.xe)}</div></div>
+   <button class="big-btn" id="nx">Continue</button>`;
+  $("#fw").onclick=()=>playWord(w);$("#fe").onclick=()=>playEx(w);$("#nx").onclick=advance;
+  if(S.auto)playWord(w);
+  $("#nx").focus({preventScroll:true});
+}
+
+const hasB=ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172&&c%28!==0};
+function clozeOpts(w){
+  const after=w.x.slice(w.x.indexOf(w.k)+w.k.length);
+  const pt=["을","를","이","가","은","는","과","와","으로","로"].find(x=>after.startsWith(x));
+  const lastB=hasB(w.k.slice(-1));
+  const ok=x=>x.i!==w.i&&x.p===w.p&&x.k!==w.k&&base(x.e)!==base(w.e)&&!(w.av||[]).includes(x.i)&&!w.x.includes(x.k)&&(!pt||hasB(x.k.slice(-1))===lastB);
+  const same=shuffle(W.filter(x=>x.u===w.u&&ok(x))),other=shuffle(W.filter(x=>x.u!==w.u&&ok(x)));
+  let out=same.concat(other).slice(0,3);
+  if(out.length<3){const more=shuffle(W.filter(x=>x.i!==w.i&&!out.includes(x)&&x.k!==w.k&&base(x.e)!==base(w.e)&&!(w.av||[]).includes(x.i)&&!w.x.includes(x.k)));out=out.concat(more.slice(0,3-out.length))}
+  return out;
+}
+function exCloze(q){const w=q.w;
+  const opts=shuffle([w].concat(clozeOpts(w)));
+  const blank=esc(w.x).replace(esc(w.k),'<span style="border-bottom:2px solid var(--ink);display:inline-block;min-width:3em">&nbsp;</span>');
+  $("#app").innerHTML=head()+`<div class="card pop"><div class="kind center">Fill the sentence</div>
+   <div class="ex"><div class="k" style="font-size:22px">${blank}</div><div class="e">${esc(w.xe)}</div></div>
+   <div class="opts">${opts.map((o,i)=>`<button class="opt ko-opt" data-i="${o.i}"><span class="n">${i+1}</span>${esc(o.k)}</button>`).join("")}</div>
+   <div class="fb" id="fb"></div></div><div class="keys">1–4: answer · Enter: next</div>`;
+  bindQuit();
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answer(q,+b.dataset.i===w.i,b);if(S.auto)setTimeout(()=>playEx(w),900)});
+  keyH=e=>{if(!answered&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll(".opt")[+e.key-1];b&&b.click()}else if(e.key==="Enter"&&answered)advance()};
+}
+
+function exBuild(q){const w=q.w;
+  const target=syl(w.k);
+  const extraPool=shuffle(syl(distract(w,"k",4).map(o=>o.k).join(""))).filter(c=>!target.includes(c));
+  const chips=shuffle(target.concat(extraPool.slice(0,Math.max(2,6-target.length))));
+  let picked=[];
+  $("#app").innerHTML=head()+`<div class="card pop center"><div class="kind">Build the word</div>
+   <div class="en" style="font-size:26px">${esc(w.e)}</div><div class="pos">${esc(w.p)}</div>
+   <div class="slots" id="slots"></div>
+   <div class="chips" id="chips">${chips.map((c,i)=>`<button class="chip" data-i="${i}">${esc(c)}</button>`).join("")}</div>
+   <div style="display:flex;gap:10px;margin-top:12px"><button class="ghost" id="undo" style="margin:0">Undo</button><button class="ghost" id="hint" style="margin:0">🔊 Hint</button></div>
+   <div class="fb" id="fb" style="text-align:left"></div></div><div class="keys">Tap syllables in order</div>`;
+  bindQuit();
+  const draw=()=>{$("#slots").innerHTML=target.map((_,i)=>`<div class="slot ${picked[i]!==undefined?"f":""}">${picked[i]!==undefined?esc(chips[picked[i]]):""}</div>`).join("");
+    document.querySelectorAll(".chip").forEach(b=>b.disabled=answered||picked.includes(+b.dataset.i))};
+  draw();
+  let hinted=false;
+  $("#hint").onclick=()=>{hinted=true;playWord(w)};
+  $("#undo").onclick=()=>{if(!answered){picked.pop();draw()}};
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(answered)return;picked.push(+b.dataset.i);draw();
+    if(picked.length===target.length){const ok=picked.map(i=>chips[i]).join("")===target.join("");answered=true;draw();record(q,ok);showFb(w,ok)}});
+  keyH=e=>{if(e.key==="Enter"&&answered)advance();else if(e.key==="Backspace"&&!answered){picked.pop();draw()}};
+}
+
+function exRecall(q){const w=q.w;
+  $("#app").innerHTML=head()+`<div class="card pop center"><div class="kind">Say it in Korean</div>
+   <div class="en" style="font-size:26px">${esc(w.e)}</div><div class="pos">${esc(w.p)}</div>
+   <p class="small muted">Say the Korean word out loud (or write it on paper), then check.</p>
+   <button class="reveal" id="rv">Show answer</button><div id="ans"></div></div><div class="keys">Space: show · 1: Missed it · 2: Got it</div>`;
+  bindQuit();
+  const show=()=>{$("#rv").remove();$("#ans").innerHTML=`<div class="ko">${esc(w.k)}</div><button class="say" id="aw" aria-label="Play">🔊</button>
+    <div class="ex" style="text-align:left"><div class="k">${markHL(w)}</div><div class="e">${esc(w.xe)}</div></div>
+    <div class="self"><button class="again" id="ag">Missed it</button><button class="good" id="gd">Got it</button></div>`;
+    $("#aw").onclick=()=>playWord(w);if(S.auto)playWord(w);
+    $("#ag").onclick=()=>{record(q,false);advance()};$("#gd").onclick=()=>{record(q,true);advance()};};
+  $("#rv").onclick=show;
+  keyH=e=>{if(e.key===" "&&$("#rv")){e.preventDefault();show()}else if(e.key==="1"&&$("#ag"))$("#ag").click();else if(e.key==="2"&&$("#gd"))$("#gd").click()};
+}
+
+function finishDay(complete){
+  const t=today();
+  if(!S.doneDays[t]){const last=S.lastDay?dayNum(S.lastDay):null;const g=last===null?99:dayNum(t)-last;
+    S.streak=(g===1)?(S.streak||0)+1:(g===0?S.streak||1:1);S.lastDay=t;S.doneDays[t]=1}
+  save();
+}
+function missedHtml(){const m=Object.keys(stats.missed||{}).map(i=>W[+i-1]);if(!m.length)return"";
+  return `<div style="text-align:left;margin-top:14px"><b>Words to watch</b>${m.map(w=>`<div class="wrow"><button class="say sm" data-i="${w.i}" aria-label="Play">🔊</button><div class="w"><b>${esc(w.k)}</b> <span class="muted">${esc(w.e)}</span></div></div>`).join("")}</div>`}
+function finish(){
+  finishDay(true);track("complete");
+  const pct=stats.ok+stats.no?Math.round(stats.ok/(stats.ok+stats.no)*100):100;
+  const nw=stats.newW;
+  $("#app").innerHTML=`<div class="card pop center"><div class="done-emoji">🌱</div><h1>Session complete</h1>
+   <p class="muted">${pct}% correct · ${streakNow()}-day streak</p>
+   ${nw.length?`<div style="text-align:left;margin-top:12px"><b>Write today's new words by hand</b><p class="small muted">Copy each word 3 times and read the sentence aloud. In the workbook, find them in “${esc(UNITS[nw[0].u])}”.</p>
+   ${nw.map(w=>`<div class="wrow"><button class="say sm" data-i="${w.i}" aria-label="Play">🔊</button><div class="w"><b>${esc(w.k)}</b> <span class="muted">${esc(w.e)}</span></div></div>`).join("")}</div>`:""}
+   ${missedHtml()}
+   <button class="big-btn" id="home">Back to Today</button>
+   <p class="small muted" style="margin-top:12px">${(()=>{const left=dueList().length;const tm=W.filter(w=>{const x=st(w);return x&&x.box>0&&x.due===dayNum(today())+1}).length;return left?`${left} reviews are still waiting — you can do another short session now.`:`Tomorrow: ${tm} words to review. Come back so they stick for the long term.`})()}</p></div>`;
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>playWord(W[+b.dataset.i-1]));
+  $("#home").onclick=()=>setTab("home");
+}
+
+/* ---------- words / units ---------- */
+let openUnit=-1;
+function lvl(w){const s=st(w);if(!s)return`<span class="lvl">new</span>`;const n=["new","learning","learning","good","good","strong","strong"][s.box];return`<span class="lvl l${s.box}">${n}</span>`}
+function viewUnits(){
+  if(openUnit>=0)return viewUnit(openUnit);
+  $("#app").innerHTML=`<div class="card"><h2>25 themes · 500 words</h2><p class="small muted">Same themes and order as the workbook. Tap a theme to see and hear its words, or choose it for your next new words.</p>
+  ${UNITS.map((u,i)=>{const ws=W.filter(w=>w.u===i);const l=ws.filter(w=>st(w)).length;
+   return`<button class="unit" data-u="${i}"><span class="num">${i+1}</span><span class="t"><b>${esc(u)}</b><div class="bar"><i style="width:${l/ws.length*100}%"></i></div></span><span class="small muted">${l}/${ws.length}</span></button>`}).join("")}</div>`;
+  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>{openUnit=+b.dataset.u;render()});
+}
+function viewUnit(u){
+  const ws=W.filter(w=>w.u===u);
+  $("#app").innerHTML=`<div class="card"><button class="x" id="back" style="padding:0 0 8px">← All themes</button>
+   <h2>${u+1}. ${esc(UNITS[u])}</h2>
+   <button class="big-btn" id="pick">${S.unit===u?"✓ Next new words come from here":"Learn new words from this theme"}</button>
+   <div style="margin-top:10px">${ws.map(w=>`<div class="wrow"><button class="say sm" data-i="${w.i}" aria-label="Play ${esc(w.k)}">🔊</button><div class="w"><b>${esc(w.k)}</b> <span class="muted">${esc(w.e)}</span><div class="small muted">${esc(w.x)}</div></div>${lvl(w)}</div>`).join("")}</div></div>`;
+  $("#back").onclick=()=>{openUnit=-1;render()};
+  $("#pick").onclick=()=>{S.unit=(S.unit===u?-1:u);save();render()};
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>playWord(W[+b.dataset.i-1]));
+}
+
+/* ---------- listen (hands-free) ---------- */
+let LT=null,LI=0,LList=[];
+function stopListen(){if(LT){clearTimeout(LT);LT=null}try{cur&&cur.pause()}catch(e){}}
+function viewListen(){
+  const learned=W.filter(w=>st(w));
+  const def=learned.length?"learned":"0";
+  $("#app").innerHTML=`<div class="card"><h2>Listen mode</h2><p class="small muted">Hands-free review for walks and commutes: word → pause (say the meaning) → meaning → example sentence.</p>
+   <label class="small muted" for="src">Words to play</label>
+   <select id="src" style="width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin:4px 0 10px">
+     <option value="learned" ${def==="learned"?"selected":""} ${learned.length?"":"disabled"}>My words (${learned.length})</option>
+     ${UNITS.map((u,i)=>`<option value="${i}" ${def===String(i)?"selected":""}>${i+1}. ${esc(u)}</option>`).join("")}
+   </select>
+   <button class="big-btn" id="lp">▶ Play</button>
+   <div class="center" id="lv" style="min-height:190px;padding:14px 0 0"></div></div>`;
+  $("#src").onchange=()=>{stopListen();$("#lp").textContent="▶ Play";$("#lv").innerHTML=""};
+  $("#lp").onclick=()=>{
+    if($("#lp").textContent.startsWith("■")){stopListen();$("#lp").textContent="▶ Play";return}
+    const src=$("#src").value;
+    LList=src==="learned"?shuffle(learned):W.filter(w=>w.u===+src);
+    if(!LList.length){$("#lv").innerHTML=`<p class="muted">No learned words yet — start today's lesson first, or pick a theme.</p>`;return}
+    LI=0;$("#lp").textContent="■ Stop";step(0);
+  };
+  function step(ph){const w=LList[LI%LList.length];const v=$("#lv");if(!v||tab!=="listen")return;
+    if(ph===0){v.innerHTML=`<div class="ko">${esc(w.k)}</div><p class="muted">What does it mean?</p>`;playWord(w);LT=setTimeout(()=>step(1),3500)}
+    else if(ph===1){v.innerHTML=`<div class="ko">${esc(w.k)}</div><div class="en">${esc(w.e)}</div>`;LT=setTimeout(()=>step(2),1800)}
+    else{v.innerHTML=`<div class="ko mid">${esc(w.k)} · ${esc(w.e)}</div><div class="ex" style="text-align:left"><div class="k">${esc(w.x)}</div><div class="e">${esc(w.xe)}</div></div>`;playEx(w);LT=setTimeout(()=>{LI++;step(0)},Math.max(4500,w.x.length*380))}
+  }
+}
+
+/* ---------- settings ---------- */
+function viewSettings(){
+  $("#app").innerHTML=`<div class="card"><h2>Settings</h2>
+   <div style="padding:6px 0 12px;border-bottom:1px solid var(--line)"><b>New words per day</b><p class="small muted" style="margin:2px 0 8px">8 is a good pace (500 words in about 2 months). Reviews are added automatically.</p>
+   <div class="seg" id="np">${[5,8,12,20].map(n=>`<button data-n="${n}" aria-pressed="${S.newPerDay===n}">${n}</button>`).join("")}</div></div>
+   <label class="row"><span><b>Play audio automatically</b><br><span class="small muted">Turn off in quiet places; you can still tap 🔊.</span></span><input type="checkbox" id="au" ${S.auto?"checked":""} style="width:22px;height:22px"></label>
+   <div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>Back up or move your progress</b><p class="small muted" style="margin:2px 0 8px">Progress is saved in this browser only. Copy the code to move it to another device.</p>
+   <button class="ghost" id="ex" style="margin:0 0 8px">Copy backup code</button><button class="ghost" id="im" style="margin:0">Restore from code</button></div>
+   <div style="padding:12px 0"><button class="ghost" id="rs" style="border-color:var(--bad);color:var(--bad)">Reset all progress</button></div></div>
+   <div class="card small muted"><b>Keyboard shortcuts</b><br>1–4 answer · Space play audio · Enter continue</div>`;
+  document.querySelectorAll("#np button").forEach(b=>b.onclick=()=>{S.newPerDay=+b.dataset.n;save();render()});
+  $("#au").onchange=e=>{S.auto=e.target.checked;save()};
+  $("#ex").onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);alertBox("Backup code copied. Paste it somewhere safe.")}catch(e){prompt("Copy this backup code:",code)}};
+  $("#im").onclick=()=>{const c=prompt("Paste your backup code:");if(!c)return;try{const v=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(!v||typeof v.w!=="object")throw 0;S=Object.assign(DEF(),v);S.w=S.w||{};save();alertBox("Progress restored.");render()}catch(e){alertBox("That code didn't work. Check it was copied in full.")}};
+  $("#rs").onclick=()=>{if(confirm("Delete all progress on this device? This cannot be undone.")){S=DEF();save();render()}};
+}
+function alertBox(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2a22;color:#fff;padding:12px 18px;border-radius:12px;z-index:9;font-size:14px;max-width:90%";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---------- keys ---------- */
+let keyH=null;
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey||e.altKey)return;if(keyH&&Q.length&&qi<Q.length)keyH(e)});
+
+/* ---------- boot ---------- */
+fetch("words.json").then(r=>r.json()).then(d=>{DATA=d;W=d.words;UNITS=d.units;
+  // drop learning state for ids no longer present
+  render();
+}).catch(()=>{$("#app").innerHTML=`<div class="card"><p>Sorry, the word list could not be loaded. Please refresh the page.</p></div>`});
+try{speechSynthesis.getVoices()}catch(e){}
+</script>
+<script data-goatcounter="https://papersprout.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
