@@ -47,18 +47,18 @@ h1{font-size:24px;line-height:1.25;margin:6px 0}
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KEY="ps_conv_v1";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};S.done=S.done||{};
-let D,cur=null,stopFlag=false;
+let D,cur=null,stopFlag=false,runId=0;
 const NM={"다니엘":"Daniel","소라":"Sora","직원":"the staff","사장님":"the owner","행인":"the passer-by","기사님":"the driver","역무원":"the station staff","경찰관":"the officer","약사":"the pharmacist","미용사":"the hairdresser"};
 const pad=n=>String(n).padStart(2,"0");
 function tts(t){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){r()}})}
 let PARTS={};
-async function play(id,text,rate){if(PARTS[id]){const sents=text.split(/(?<=[.?!])\s+/).filter(x=>x.trim());for(let j=0;j<PARTS[id];j++){if(stopFlag&&j>0)break;await play1(id+"_"+(j+1),sents[j]||text,rate)}return}return play1(id,text,rate)}
+async function play(id,text,rate){if(PARTS[id]){const sents=text.split(/(?<=[.?!])\s+/).filter(x=>x.trim());const r0=runId;for(let j=0;j<PARTS[id];j++){if(j>0&&runId!==r0)break;await play1(id+"_"+(j+1),sents[j]||text,rate)}return}return play1(id,text,rate)}
 function play1(id,text,rate){return new Promise(res=>{
   try{if(cur)cur.pause()}catch(e){}
   const a=new Audio("audio/"+id+".mp3");cur=a;a.playbackRate=rate||1;let done=false;const fin=()=>{if(!done){done=true;res()}};
   a.onended=fin;a.onerror=()=>tts(text).then(fin);a.play().catch(e=>{if(e&&e.name!=="AbortError")tts(text).then(fin);else fin()});})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function stopAll(){stopFlag=true;try{cur&&cur.pause();speechSynthesis.cancel()}catch(e){}}
+function stopAll(){stopFlag=true;runId++;try{cur&&cur.pause();speechSynthesis.cancel()}catch(e){}}
 let rate=1;
 
 function home(){stopAll();$("#home").style.display="none";
@@ -90,17 +90,17 @@ function lesson(id){stopAll();const l=D.lessons.find(x=>x.id===id);$("#home").st
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   $("#te").onclick=()=>{const L=$("#lines");L.classList.toggle("hideen");$("#te").textContent=L.classList.contains("hideen")?"Show English":"Hide English"};
   const mark=i=>{document.querySelectorAll("#lines .row").forEach((r,k)=>r.classList.toggle("now",k===i))};
-  const run=async(mode,me)=>{stopAll();await wait(60);stopFlag=false;$("#st").style.display="";const st=$("#status");
-    for(let i=0;i<l.lines.length&&!stopFlag;i++){const [s,ko]=l.lines[i];mark(i);
+  const run=async(mode,me)=>{stopAll();const my=++runId;await wait(60);if(my!==runId)return;stopFlag=false;const live=()=>my===runId;$("#st").style.display="";const st=$("#status");
+    for(let i=0;i<l.lines.length&&live();i++){const [s,ko]=l.lines[i];mark(i);
       if(mode==="rp"&&s===me){const row=$("#r"+i);row.classList.add("you");const k=row.querySelector(".ko"),old=k.textContent;
-        k.textContent="(your line)";st.textContent="Your turn — say it out loud";await wait(Math.max(2500,ko.length*260));if(stopFlag){k.textContent=old;break}
+        k.textContent="(your line)";st.textContent="Your turn — say it out loud";await wait(Math.max(2500,ko.length*260));if(!live()){k.textContent=old;row.classList.remove("you");break}
         k.textContent=old;st.textContent="Check:";await play(lid(i),ko,rate);row.classList.remove("you");await wait(500);continue}
-      st.textContent=mode==="sh"?"Listen…":"";await play(lid(i),ko,rate);if(stopFlag)break;
+      st.textContent=mode==="sh"?"Listen…":"";await play(lid(i),ko,rate);if(!live())break;
       if(mode==="sh"){st.textContent="Now repeat";await wait(Math.max(2000,ko.length*230))}else await wait(350)}
-    mark(-1);$("#st").style.display="none";if(!stopFlag){st.textContent=mode==="pl"?"":"Great — lesson practised ✓";if(mode!=="pl"){S.done[l.id]=1;save()}}};
+    if(!live())return;mark(-1);$("#st").style.display="none";{st.textContent=mode==="pl"?"":"Great — lesson practised ✓";if(mode!=="pl"){S.done[l.id]=1;save()}}};
   $("#pl").onclick=()=>run("pl");$("#sh").onclick=()=>run("sh");
   document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>run("rp",b.dataset.rp));
-  $("#st").onclick=()=>{stopAll();$("#st").style.display="none";$("#status").textContent="";mark(-1)};
+  $("#st").onclick=()=>{stopAll();document.querySelectorAll(".row.you").forEach(r=>r.classList.remove("you"));$("#st").style.display="none";$("#status").textContent="";mark(-1)};
   $("#prev").onclick=()=>lesson(id-1);$("#next").onclick=()=>lesson(id+1);window.scrollTo(0,0)}
 $("#home").onclick=home;
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("parts.json").then(r=>r.json()).catch(()=>({}))]).then(([d,p])=>{D=d;PARTS=p;home()});

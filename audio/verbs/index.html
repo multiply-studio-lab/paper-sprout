@@ -60,7 +60,7 @@ function unit(id){const u=D.units.find(x=>x.id===id),ws=D.words.filter(w=>w.u===
   $("#app").innerHTML=`<p class="muted" style="margin:0">Unit ${u.id}</p><h1>${esc(u.en)}</h1><p class="muted">${esc(u.ko)}</p>
   <div class="btns"><button class="b" id="qz">Take the quiz (${Math.min(10,ws.length)} questions)</button><button class="b alt" id="nx">${id<D.units.length?`Unit ${id+1} →`:"All units"}</button></div>
   <div class="card">${ws.map(w=>`<div class="verb"><div style="display:flex;gap:10px;align-items:center"><button class="say" data-a="v${p3(w.i)}d" data-t="${esc(w.k)}">🔊</button><span class="vk">${esc(w.k)}</span><span class="muted">${esc(w.e)} · ${w.pos}</span></div>
-  <div class="grid">${FORMS.filter(([k])=>w.f[k]).map(([k,l,c])=>`<span class="lab">${l}</span><span class="fk">${esc(w.f[k])}</span><button class="say" data-a="v${p3(w.i)}${c}" data-t="${esc(w.f[k])}">🔊</button>`).join("")}</div>
+  <div class="grid">${FORMS.filter(([k])=>w.f[k]).map(([k,l,c])=>`<span class="lab">${l}</span><span class="fk">${esc(w.f[k])}${k==="negative"&&w.nn?`<br><span class="muted" style="font-size:13px">In speech people usually say the opposite word: ${esc(w.nn)}${w.k==="모르다"?" (= I know)":""}</span>`:""}</span><button class="say" data-a="v${p3(w.i)}${c}" data-t="${esc(w.f[k])}">🔊</button>`).join("")}</div>
   <div class="ex"><button class="say" data-a="v${p3(w.i)}x" data-t="${esc(w.x)}" style="width:28px;height:28px;font-size:12px">🔊</button> ${esc(w.x)}<div class="exe">${esc(w.xe)}</div></div></div>`).join("")}</div>`;
   document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>play(b.dataset.a,b.dataset.t));
   $("#qz").onclick=()=>quiz(id);$("#nx").onclick=()=>id<D.units.length?unit(id+1):home();window.scrollTo(0,0)}
