@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Audio & Listening Drills — Korean Numbers & Counters Workbook | Paper Sprout</title>
+<style>
+:root{--ink:#1d2a22;--muted:#5b6b60;--paper:#fbf8f1;--leaf:#3f7d4e;--leaf-d:#2f5f3b;--soft:#e3efe4;--line:#d9d3c4;--accent:#1f4e6b;--bad:#b4442f;--bad-soft:#f8e4df}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);z-index:3}
+.top a{font-weight:700;text-decoration:none;color:var(--ink)}.top span{color:var(--leaf)}
+main{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:24px;line-height:1.25;margin:6px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.muted{color:var(--muted);font-size:14px}
+.unit{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.unit .n{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--leaf-d);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.b{border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--leaf);color:#fff;width:100%}
+.b.alt{background:var(--soft);color:var(--leaf-d)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.say{border:0;background:var(--soft);color:var(--leaf-d);border-radius:50%;width:34px;height:34px;flex:none;font-size:14px}
+.verb{border-bottom:1px solid #eee7d8;padding:12px 0}
+.vk{font-size:22px;font-weight:700}
+.grid{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin-top:6px}
+.lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.fk{font-size:18px}
+.ex{font-size:15px;margin-top:6px}.exe{font-size:13px;color:var(--muted)}
+.q{font-size:20px;text-align:center;margin:8px 0 2px}
+.qk{font-size:40px;font-weight:700;text-align:center}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font-size:22px;font-weight:600}
+.opt.ok{border-color:var(--leaf);background:var(--soft)}.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:12px;font-weight:700;min-height:24px}
+.bar{height:8px;background:#ece7da;border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--leaf)}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../">Paper <span>Sprout</span></a><button class="b alt" id="home" style="display:none;width:auto;padding:6px 12px;font-size:14px">← Home</button></div>
+<main id="app"><p class="muted">Loading…</p></main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="ps_numbers_v1";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){};S.best=S.best||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let D,cur=null;const p2=n=>String(n).padStart(2,"0");
+function tts(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function play(id,text){try{cur&&cur.pause();speechSynthesis.cancel()}catch(e){}const a=new Audio("audio/"+id+".mp3");cur=a;let f=false;const fb=()=>{if(!f&&cur===a){f=true;tts(text)}};a.onerror=fb;a.play().catch(e=>{if(e&&e.name!=="AbortError")fb()})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const DR=[["clocks","Telling time","몇 시예요?"],["prices","Prices","얼마예요?"],["dates","Dates","몇 월 며칠?"],["ages","Ages","몇 살이에요?"],["floors","Floors","몇 층이에요?"]];
+const bind=()=>document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>play(b.dataset.a,b.dataset.t));
+function back(){$("#home").style.display=""}
+function home(){$("#home").style.display="none";
+  $("#app").innerHTML=`<h1>Korean Numbers & Counters — free audio & listening drills</h1>
+  <p class="muted">For owners of <i>Korean Numbers & Counters Workbook for Beginners</i> (Paper Sprout). Hear both number systems and all 24 counters, then train your ear: listen to a time, price, date, age or floor and pick the number you hear.</p>
+  <div class="card"><b>Listening drills</b><p class="muted" style="margin:4px 0 8px">Numbers are hardest to catch by ear. Do one drill a day until you score 100%.</p>
+  ${DR.map(([k,en,ko])=>`<button class="unit" data-d="${k}"><span class="n">▶</span><span style="flex:1"><b>${en}</b> <span class="muted">${ko}</span>${S.best[k]!==undefined?`<br><span class="muted">best ${S.best[k]}%</span>`:""}</span></button>`).join("")}</div>
+  <div class="card"><b>Study with audio</b><button class="unit" id="gb" style="margin-top:8px"><span class="n">1</span><span><b>The two number systems</b><br><span class="muted">일, 이, 삼 · 하나, 둘, 셋</span></span></button>
+  <button class="unit" id="gc"><span class="n">2</span><span><b>24 counters with examples</b><br><span class="muted">개, 명, 마리, 원, 층 …</span></span></button></div>
+  <p class="muted">Audio is AI-generated (Google Gemini voice) and checked by a second AI listener. If a clip is missing, your device's Korean voice is used.</p>`;
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>drill(b.dataset.d));$("#gb").onclick=glance;$("#gc").onclick=counters;window.scrollTo(0,0)}
+function glance(){back();$("#app").innerHTML=`<h1>The two number systems</h1><p class="muted">Sino-Korean (일, 이, 삼) for dates, money, minutes and floors. Native Korean (하나, 둘, 셋) for counting things, hours and age.</p><div class="card"><div class="grid" style="grid-template-columns:auto 1fr auto 1fr auto">
+  <span class="lab">#</span><span class="lab">Sino</span><span></span><span class="lab">Native</span><span></span>
+  ${D.base.map((r,i)=>`<b>${esc(r.n)}</b><span class="fk">${esc(r.s)} <span class="muted">${esc(r.sr)}</span></span>${r.s!=="—"?`<button class="say" data-a="bs${i}" data-t="${esc(r.s)}">🔊</button>`:"<span></span>"}<span class="fk">${esc(r.na)} <span class="muted">${esc(r.nr)}</span></span>${r.na!=="—"?`<button class="say" data-a="bn${i}" data-t="${esc(r.na)}">🔊</button>`:"<span></span>"}`).join("")}</div></div>`;bind();window.scrollTo(0,0)}
+function counters(){back();$("#app").innerHTML=`<h1>24 counters</h1>`+D.counters.map((c,k)=>`<div class="card"><div class="vk">${esc(c.c)} <span class="muted" style="font-size:14px">${esc(c.use)} · ${c.sys==="native"?"native numbers":"Sino numbers"}</span></div>
+  ${c.ex.map(([d,r,e],j)=>`<div class="ex" style="display:flex;gap:8px;align-items:center"><button class="say" data-a="k${p2(k)}e${j+1}" data-t="${esc(r)}">🔊</button><span style="font-size:18px">${esc(r)}</span><span class="muted">${esc(d)} · ${esc(e)}</span></div>`).join("")}
+  <div class="ex" style="display:flex;gap:8px;align-items:center"><button class="say" data-a="k${p2(k)}s" data-t="${esc(c.s)}">🔊</button><span>${esc(c.s)}</span><span class="muted">${esc(c.se)}</span></div>${c.note?`<div class="muted" style="margin-top:6px">${esc(c.note)}</div>`:""}</div>`).join("");bind();window.scrollTo(0,0)}
+function drill(k){back();const L=D.drills[k],qs=shuffle(L.map((e,i)=>({e,i}))).slice(0,Math.min(10,L.length));let qi=0,ok=0;const name=DR.find(x=>x[0]===k)[1];
+  const ask=()=>{if(qi>=qs.length){const pct=Math.round(ok/qs.length*100);S.best[k]=Math.max(S.best[k]||0,pct);save();
+      $("#app").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">🌱</div><h1>${pct}%</h1><p class="muted">${name}: ${ok} of ${qs.length} correct</p><div class="btns"><button class="b" id="again">Again</button><button class="b alt" id="hm">All drills</button></div></div>`;
+      $("#again").onclick=()=>drill(k);$("#hm").onclick=home;return}
+    const {e,i}=qs[qi],aid=`d${k[0]}${p2(i)}`,opts=shuffle([e].concat(shuffle(L.filter(x=>x!==e)).slice(0,3)));
+    $("#app").innerHTML=`<div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><div class="card"><div class="q">${name} · Listen. What do you hear?</div><div style="text-align:center"><button class="say" id="pl" style="width:72px;height:72px;font-size:28px">🔊</button></div>
+    <div class="opts">${opts.map(o=>`<button class="opt" data-s="${esc(o.show)}">${esc(o.show)}</button>`).join("")}</div><div class="fb" id="fb"></div><button class="b" id="go" style="display:none;margin-top:10px">Continue</button></div>`;
+    $("#pl").onclick=()=>play(aid,e.ko);setTimeout(()=>play(aid,e.ko),200);
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const right=b.dataset.s===e.show;if(right)ok++;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.s===e.show)x.classList.add("ok")});if(!right)b.classList.add("no");
+      $("#fb").textContent=(right?"Correct! ":"")+e.ko;$("#go").style.display="";$("#go").onclick=()=>{qi++;ask()}})};
+  ask()}
+$("#home").onclick=home;
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;home()});
+</script>
+<script data-goatcounter="https://papersprout.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
