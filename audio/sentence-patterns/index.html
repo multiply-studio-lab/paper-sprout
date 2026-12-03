@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Audio & Listening Quiz — Korean Sentence Patterns Workbook | Paper Sprout</title>
+<style>
+:root{--ink:#1d2a22;--muted:#5b6b60;--paper:#fbf8f1;--leaf:#3f7d4e;--leaf-d:#2f5f3b;--soft:#e3efe4;--line:#d9d3c4;--accent:#1f4e6b;--bad:#b4442f;--bad-soft:#f8e4df}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);z-index:3}
+.top a{font-weight:700;text-decoration:none;color:var(--ink)}.top span{color:var(--leaf)}
+main{max-width:640px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:24px;line-height:1.25;margin:6px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.muted{color:var(--muted);font-size:14px}
+.unit{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.unit .n{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--leaf-d);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.b{border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--leaf);color:#fff;width:100%}
+.b.alt{background:var(--soft);color:var(--leaf-d)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.say{border:0;background:var(--soft);color:var(--leaf-d);border-radius:50%;width:34px;height:34px;flex:none;font-size:14px}
+.verb{border-bottom:1px solid #eee7d8;padding:12px 0}
+.vk{font-size:22px;font-weight:700}
+.grid{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin-top:6px}
+.lab{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.fk{font-size:18px}
+.ex{font-size:15px;margin-top:6px}.exe{font-size:13px;color:var(--muted)}
+.q{font-size:20px;text-align:center;margin:8px 0 2px}
+.qk{font-size:40px;font-weight:700;text-align:center}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font-size:22px;font-weight:600}
+.opt.ok{border-color:var(--leaf);background:var(--soft)}.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:12px;font-weight:700;min-height:24px}
+.bar{height:8px;background:#ece7da;border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--leaf)}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../">Paper <span>Sprout</span></a><button class="b alt" id="home" style="display:none;width:auto;padding:6px 12px;font-size:14px">← Units</button></div>
+<main id="app"><p class="muted">Loading…</p></main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="ps_patterns_v1";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){};S.best=S.best||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let D,cur=null;const p2=n=>String(n).padStart(2,"0");
+function tts(t){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){r()}})}
+function play(id,text){return new Promise(res=>{try{cur&&cur.pause();speechSynthesis.cancel()}catch(e){}const a=new Audio("audio/"+id+".mp3");cur=a;let f=false;const fin=()=>{if(!f){f=true;res()}};a.onended=fin;a.onerror=()=>tts(text).then(fin);a.play().catch(e=>{if(e&&e.name!=="AbortError")tts(text).then(fin);else fin()})})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let run=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function home(){run++;$("#home").style.display="none";
+  $("#app").innerHTML=`<h1>Korean Sentence Patterns — free audio & listening quiz</h1>
+  <p class="muted">For owners of <i>Korean Sentence Patterns Workbook for Beginners</i> (Paper Sprout). Hear all 200 example sentences for the 50 patterns, repeat them in the pauses, then check your listening with a short quiz for each unit.</p>
+  <div class="card"><b>How to use it with the book</b><ol class="muted" style="margin:6px 0 0;padding-left:20px"><li>Study the pattern's rule on the left page of the book.</li><li>Here, press “Listen & repeat” and say each sentence in the pause.</li><li>Do the drills and writing on the right page.</li><li>After each 10 patterns, take the unit's listening quiz here.</li></ol></div>`+
+  D.units.map(u=>{const b=S.best[u.id];return`<button class="unit" data-u="${u.id}"><span class="n">${u.id}</span><span style="flex:1"><b>${esc(u.en)}</b><br><span class="muted">Patterns ${u.id*10-9}–${u.id*10}${b!==undefined?` · best quiz ${b}%`:""}</span></span></button>`}).join("")+
+  `<p class="muted">Audio is AI-generated (Google Gemini voice) and checked by a second AI listener. If a clip is missing, your device's Korean voice is used.</p>`;
+  document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unit(+b.dataset.u));window.scrollTo(0,0)}
+function unit(id){run++;const u=D.units.find(x=>x.id===id),ps=D.patterns.filter(p=>p.u===id);$("#home").style.display="";
+  $("#app").innerHTML=`<p class="muted" style="margin:0">Unit ${u.id}</p><h1>${esc(u.en)}</h1><p class="muted">${esc(u.desc)}</p>
+  <div class="btns"><button class="b" id="qz">Listening quiz (10 questions)</button><button class="b alt" id="nx">${id<D.units.length?`Unit ${id+1} →`:"All units"}</button></div>`+
+  ps.map(p=>`<div class="card" id="pc${p.id}"><div class="muted">Pattern ${p.id}</div><div class="vk">${esc(p.pat)}</div><div class="muted">${esc(p.t)} — ${esc(p.m)}</div>
+  ${p.ex.map(([k,e],i)=>`<div class="ex" style="display:flex;gap:8px;align-items:flex-start"><button class="say" data-a="p${p2(p.id)}e${i+1}" data-t="${esc(k)}">🔊</button><div><div style="font-size:18px">${esc(k)}</div><div class="exe">${esc(e)}</div></div></div>`).join("")}
+  <button class="b alt" style="margin-top:10px" data-lr="${p.id}">▶ Listen & repeat</button><div class="muted" style="margin-top:8px">Tip: ${esc(p.tip)}</div></div>`).join("");
+  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{run++;play(b.dataset.a,b.dataset.t)});
+  document.querySelectorAll("[data-lr]").forEach(b=>b.onclick=async()=>{const my=++run,p=D.patterns.find(x=>x.id===+b.dataset.lr);b.textContent="Listening… say each sentence in the pause";
+    for(let i=0;i<p.ex.length&&my===run;i++){await play(`p${p2(p.id)}e${i+1}`,p.ex[i][0]);if(my!==run)break;await wait(Math.max(2200,p.ex[i][0].length*260))}b.textContent="▶ Listen & repeat"});
+  $("#qz").onclick=()=>quiz(id);$("#nx").onclick=()=>id<D.units.length?unit(id+1):home();window.scrollTo(0,0)}
+function quiz(id){run++;const ps=D.patterns.filter(p=>p.u===id);const qs=shuffle(ps).slice(0,10).map(p=>{const i=Math.floor(Math.random()*p.ex.length);return{p,i}});let qi=0,ok=0;
+  const ask=()=>{if(qi>=qs.length){const pct=Math.round(ok/qs.length*100);S.best[id]=Math.max(S.best[id]||0,pct);save();
+      $("#app").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">🌱</div><h1>${pct}%</h1><p class="muted">${ok} of ${qs.length} correct</p><div class="btns"><button class="b" id="again">Try again</button><button class="b alt" id="back">Back to unit</button></div></div>`;
+      $("#again").onclick=()=>quiz(id);$("#back").onclick=()=>unit(id);return}
+    const {p,i}=qs[qi],ans=p.ex[i],aid=`p${p2(p.id)}e${i+1}`,opts=shuffle(p.ex);
+    $("#app").innerHTML=`<div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><div class="card"><div class="q">Listen. Which sentence do you hear?</div><div style="text-align:center"><button class="say" id="pl" style="width:72px;height:72px;font-size:28px">🔊</button></div>
+    <div class="opts">${opts.map(([k])=>`<button class="opt" style="font-size:19px">${esc(k)}</button>`).join("")}</div><div class="fb" id="fb"></div><button class="b" id="go" style="display:none;margin-top:10px">Continue</button></div>`;
+    $("#pl").onclick=()=>play(aid,ans[0]);setTimeout(()=>play(aid,ans[0]),200);
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const right=b.textContent===ans[0];if(right)ok++;document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===ans[0])x.classList.add("ok")});if(!right)b.classList.add("no");
+      $("#fb").textContent=(right?"Correct! ":"")+ans[1];$("#go").style.display="";$("#go").onclick=()=>{qi++;ask()}})};
+  ask()}
+$("#home").onclick=home;
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;home()});
+</script>
+<script data-goatcounter="https://papersprout.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
