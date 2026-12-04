@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Read-Along Audio — Korean Short Stories for Beginners Workbook | Paper Sprout</title>
+<style>
+:root{--ink:#1d2a22;--muted:#5b6b60;--paper:#fbf8f1;--leaf:#3f7d4e;--leaf-d:#2f5f3b;--soft:#e3efe4;--line:#d9d3c4;--accent:#7a3b2e}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);z-index:3}
+.top a{font-weight:700;text-decoration:none;color:var(--ink)}.top span{color:var(--leaf)}
+main{max-width:660px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:24px;line-height:1.25;margin:6px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.muted{color:var(--muted);font-size:14px}
+.part{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin:18px 4px 8px}
+.lesson{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.lesson .n{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--leaf-d);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.lesson.done .n{background:var(--leaf);color:#fff}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.b{border:0;border-radius:12px;padding:13px;font-weight:700;background:var(--leaf);color:#fff}
+.b.alt{background:var(--soft);color:var(--leaf-d)}
+.story p{font-size:21px;line-height:1.9;margin:0 0 6px;word-break:keep-all}
+.s{border-radius:6px;padding:1px 2px;cursor:pointer}
+.s:hover{background:#f3efe2}
+.s.now{background:#ffe9a8}
+.tr{font-size:15px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.hideen .tr{display:none}
+.tg{border:1.5px solid var(--leaf);background:#fff;color:var(--leaf-d);border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-size:14px}
+.seg button[aria-pressed="true"]{border-color:var(--leaf);background:var(--soft);font-weight:700}
+.status{font-size:14px;font-weight:700;color:var(--leaf-d);min-height:22px;margin:6px 2px}
+.w{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid #eee7d8}
+.say{border:0;background:var(--soft);color:var(--leaf-d);border-radius:50%;width:36px;height:36px;flex:none}
+.wk{font-size:18px;font-weight:700;min-width:84px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../">Paper <span>Sprout</span></a><button class="tg" id="home" style="display:none">← All stories</button></div>
+<main id="app"><p class="muted">Loading…</p></main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="ps_stories_v1";let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};S.done=S.done||{};
+if(S.showEn===undefined)S.showEn=false;
+let D,cur=null,runId=0,rate=1,mode="read";
+const LV={1:"Level 1 · present tense",2:"Level 2 · past tense",3:"Level 3 · future, reasons, can"};
+function tts(t){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.9*rate;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){r()}})}
+function play1(id,text){return new Promise(res=>{
+  try{if(cur)cur.pause()}catch(e){}
+  const a=new Audio("audio/"+id+".mp3");cur=a;a.playbackRate=rate;let done=false;const fin=()=>{if(!done){done=true;res()}};
+  const r0=runId;let fb=false;const fallback=()=>{if(fb||done)return;fb=true;if(r0!==runId)return fin();tts(text).then(fin)};a.onended=fin;a.onerror=fallback;a.play().catch(e=>{if(e&&e.name==="AbortError")fin();else fallback()});})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function stopAll(){runId++;try{cur&&cur.pause();speechSynthesis.cancel()}catch(e){}
+  document.querySelectorAll(".s.now").forEach(x=>x.classList.remove("now"));const st=$("#st");if(st)st.textContent=""}
+const clean=t=>t.replace(/["“”]/g,"");
+
+function home(){stopAll();$("#home").style.display="none";
+  const n=Object.keys(S.done).length;
+  let h=`<h1>Korean Short Stories — read-along audio</h1>
+  <p class="muted">For owners of <i>Korean Short Stories for Beginners Workbook</i> (Paper Sprout). All 20 stories read aloud sentence by sentence, plus the 8 key words of each story.</p>
+  <div class="card"><b>How to use each story</b><ol class="muted" style="margin:6px 0 0;padding-left:20px">
+  <li>Read the story in the book first, without audio.</li>
+  <li><b>Read along</b>: play the story and follow the highlighted sentence.</li>
+  <li><b>Shadow</b>: the app pauses after each sentence so you can say it aloud.</li>
+  <li>Tap any sentence to hear it again. Then do the questions and writing pages in the book.</li></ol>
+  <p class="muted" style="margin:8px 0 0">${n} / 20 stories finished on this device.</p></div>`;
+  for(const lv of [1,2,3]){h+=`<div class="part">${LV[lv]}</div>`;
+    for(const s of D.stories.filter(x=>x.level===lv))h+=`<button class="lesson ${S.done[s.id]?"done":""}" data-s="${s.id}"><span class="n">${s.id}</span><span><b>${esc(s.ko)}</b><br><span class="muted">${esc(s.en)}</span></span></button>`}
+  h+=`<p class="muted">Audio is AI-generated (Google Gemini voice) and checked by a second AI listener. If a clip is missing, your device's Korean voice is used. The stories are fiction.</p>`;
+  $("#app").innerHTML=h;document.querySelectorAll(".lesson").forEach(b=>b.onclick=()=>{location.hash="s"+b.dataset.s});window.scrollTo(0,0)}
+
+function story(id){stopAll();const s=D.stories.find(x=>x.id===id);if(!s)return home();$("#home").style.display="";
+  let body="";s.paras.forEach((p,i)=>{body+=`<p>${p.map(x=>`<span class="s" data-id="${x.id}">${esc(x.t)}</span>`).join(" ")}</p><div class="tr">${esc(s.en_paras[i]||"")}</div>`});
+  const words=s.words.map(w=>`<div class="w"><button class="say" data-w="${w.id}" aria-label="Play ${esc(w.ko)}">▶</button><span class="wk">${esc(w.ko)}</span><span class="muted">${esc(w.rom)} · ${esc(w.en)}</span></div>`).join("");
+  $("#app").innerHTML=`<p class="muted" style="margin:0">Story ${s.id} · ${LV[s.level]}</p><h1>${esc(s.ko)} <span class="muted" style="font-size:16px">${esc(s.en)}</span></h1>
+  <div class="card"><div class="btns"><button class="b" id="pl">▶ Read along</button><button class="b alt" id="sh">🔁 Shadow</button></div>
+  <div class="seg">Speed: <button data-r="0.8" aria-pressed="${rate===.8}">Slow</button><button data-r="1" aria-pressed="${rate===1}">Normal</button>
+  <button id="en" aria-pressed="${S.showEn}">English</button><button id="stop">■ Stop</button></div>
+  <div class="status" id="st"></div></div>
+  <div class="card story ${S.showEn?"":"hideen"}" id="story">${body}</div>
+  <div class="card"><b>Key words</b>${words}</div>
+  <div class="btns"><button class="b wide" id="dn" style="grid-column:1/-1">${S.done[id]?"✓ Finished":"Mark as finished"}</button></div>
+  <div class="nav">${id>1?`<button class="tg" data-go="${id-1}">← Story ${id-1}</button>`:"<span></span>"}${id<20?`<button class="tg" data-go="${id+1}">Story ${id+1} →</button>`:""}</div>`;
+  const all=s.paras.flat();
+  const run=async(shadow)=>{stopAll();const r=++runId;const st=$("#st");
+    for(let i=0;i<all.length;i++){if(r!==runId)return;const x=all[i];
+      document.querySelectorAll(".s.now").forEach(e=>e.classList.remove("now"));
+      const el=document.querySelector(`.s[data-id="${x.id}"]`);el.classList.add("now");el.scrollIntoView({block:"center",behavior:"smooth"});
+      st.textContent=shadow?`Listen… (${i+1}/${all.length})`:`${i+1} / ${all.length}`;
+      await play1(x.id,clean(x.t));if(r!==runId)return;
+      if(shadow){st.textContent="Your turn — say it aloud";await wait(Math.max(1800,clean(x.t).length*180/rate))}else await wait(250)}
+    if(r===runId){document.querySelectorAll(".s.now").forEach(e=>e.classList.remove("now"));st.textContent="Done! Try the questions in the book."}};
+  $("#pl").onclick=()=>run(false);$("#sh").onclick=()=>run(true);$("#stop").onclick=stopAll;
+  document.querySelectorAll(".s").forEach(el=>el.onclick=()=>{stopAll();const r=runId;el.classList.add("now");const x=all.find(y=>y.id===el.dataset.id);play1(x.id,clean(x.t)).then(()=>{if(r===runId)el.classList.remove("now")})});
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{stopAll();const w=s.words.find(y=>y.id===b.dataset.w);play1(w.id,w.ko)});
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#en").onclick=()=>{S.showEn=!S.showEn;save();$("#story").classList.toggle("hideen",!S.showEn);$("#en").setAttribute("aria-pressed",S.showEn)};
+  $("#dn").onclick=()=>{S.done[id]=1;save();$("#dn").textContent="✓ Finished"};
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash="s"+b.dataset.go});
+  window.scrollTo(0,0)}
+
+function route(){const m=location.hash.match(/^#s(\d+)$/);if(m)story(+m[1]);else home()}
+$("#home").onclick=()=>{location.hash=""};
+window.addEventListener("hashchange",route);
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{$("#app").innerHTML='<p class="muted">Could not load the stories. Please reload the page.</p>'});
+</script>
+</body>
+</html>

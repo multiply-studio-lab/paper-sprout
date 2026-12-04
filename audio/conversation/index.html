@@ -56,7 +56,7 @@ async function play(id,text,rate){if(PARTS[id]){const sents=text.split(/(?<=[.?!
 function play1(id,text,rate){return new Promise(res=>{
   try{if(cur)cur.pause()}catch(e){}
   const a=new Audio("audio/"+id+".mp3");cur=a;a.playbackRate=rate||1;let done=false;const fin=()=>{if(!done){done=true;res()}};
-  a.onended=fin;a.onerror=()=>tts(text).then(fin);a.play().catch(e=>{if(e&&e.name!=="AbortError")tts(text).then(fin);else fin()});})}
+  const r0=runId;let fb=false;const fallback=()=>{if(fb||done)return;fb=true;if(r0!==runId)return fin();tts(text).then(fin)};a.onended=fin;a.onerror=fallback;a.play().catch(e=>{if(e&&e.name==="AbortError")fin();else fallback()});})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stopAll(){stopFlag=true;runId++;try{cur&&cur.pause();speechSynthesis.cancel()}catch(e){}}
 let rate=1;
