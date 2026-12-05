@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Listen & Say — Paper Sprout Korean Kids Audio</title>
+<style>
+:root{--ink:#22303a;--muted:#5d6b74;--paper:#fffaf0;--leaf:#2f7d5b;--soft:#e2f2ea;--sun:#ffd166;--line:#eadfca;--pink:#ffe3e8;--sky:#e1f0ff}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--paper);position:sticky;top:0;z-index:3}
+.top a{font-weight:800;text-decoration:none;color:var(--ink)}.top span{color:var(--leaf)}
+main{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:26px;margin:4px 0 6px;line-height:1.2}
+.muted{color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px;font-weight:800;font-size:15px}
+.tabs button[aria-selected="true"]{border-color:var(--leaf);background:var(--soft)}
+.sec{font-size:18px;font-weight:800;margin:18px 4px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec button{border:0;border-radius:999px;background:var(--sun);padding:8px 14px;min-height:36px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.card.now{border-color:var(--leaf);box-shadow:0 0 0 4px var(--soft)}
+.big{font-size:56px;font-weight:800;line-height:1.1;border:0;background:none;padding:4px 10px;border-radius:14px}
+.big:active{transform:scale(.96)}
+.word{font-size:34px;font-weight:800;border:0;background:none;padding:2px 8px;border-radius:12px}
+.rom{font-size:14px;color:var(--muted)}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pill{border:0;border-radius:999px;background:var(--soft);padding:7px 12px;font-weight:700;font-size:14px;min-height:36px}
+.pill.alt{background:var(--sky)}.pill.ono{background:var(--pink)}
+.box{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.play{text-align:center}
+.qbtn{border:0;border-radius:50%;width:110px;height:110px;background:var(--sun);font-size:44px;margin:8px auto;display:block}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.opts button{border:3px solid var(--line);background:#fff;border-radius:20px;padding:18px 4px;font-size:30px;font-weight:800}
+.opts button.ok{border-color:var(--leaf);background:var(--soft)}
+.opts button.no{border-color:#e08a8a;background:#fff0f0}
+.stars{font-size:26px;letter-spacing:4px;min-height:36px}
+.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700}
+.seg button[aria-pressed="true"]{border-color:var(--leaf);background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../">Paper <span>Sprout</span></a><span class="muted">Kids audio</span></div>
+<main>
+<h1>Listen & say! 들어 봐요!</h1>
+<p class="muted">For grown-ups using <b>Paper Sprout Korean Kids</b> books with a child. Tap a big letter or word to hear it, then say it together. Book 1: Korean Alphabet Tracing &amp; Coloring Book. Book 2: Korean Words Coloring Book.</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-t="k1">Book 1<br>Letters</button>
+<button role="tab" data-t="k2">Book 2<br>Words</button>
+<button role="tab" data-t="game">Listen<br>game</button>
+</div>
+<div id="app"><p class="muted">Loading…</p></div>
+<p class="muted" style="margin-top:24px">Audio is an AI voice (Google Gemini), checked by a second AI listener. If a sound is missing, your device's Korean voice is used. No sign-up, no ads, nothing to buy on this page.</p>
+</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D,runId=0;
+function tts(t){return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=.85;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){r()}})}
+const A=new Audio();A.preload="auto";let curFin=null,unlocked=false;
+document.addEventListener("pointerdown",()=>{if(unlocked)return;unlocked=true;try{A.muted=true;A.play().then(()=>{A.pause();A.muted=false}).catch(()=>{A.muted=false})}catch(e){}},{once:true});
+function play(id,text){return new Promise(res=>{
+  try{curFin&&curFin();A.pause();speechSynthesis.cancel()}catch(e){}
+  let done=false;const fin=()=>{if(!done){done=true;if(curFin===fin)curFin=null;res()}};curFin=fin;
+  const r0=runId;let fb=false;const fallback=()=>{if(fb||done)return;fb=true;if(r0!==runId)return fin();tts(text).then(fin)};
+  A.onended=fin;A.onerror=fallback;A.src="audio/"+id+".mp3";A.playbackRate=.85;A.defaultPlaybackRate=.85;
+  A.play().catch(e=>{if(e&&e.name==="AbortError")fin();else fallback()});})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function stop(){runId++;try{curFin&&curFin();A.pause();speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".card.now").forEach(c=>c.classList.remove("now"))}
+async function seq(list){stop();const r=runId;for(const [id,t,card] of list){if(r!==runId)return;card&&card.classList.add("now");card&&card.scrollIntoView({block:"nearest",behavior:"smooth"});await play(id,t);if(r!==runId)return;card&&card.classList.remove("now");await wait(700)}}
+
+function k1(){
+  const c=D.k1.cons.map(x=>`<div class="card" id="c-${x.id}"><button class="big" data-p="${x.id}n" data-t="${esc(x.name)}" aria-label="Hear ${esc(x.name)}">${x.j}</button>
+    <div class="row"><button class="pill" data-p="${x.id}n" data-t="${esc(x.name)}">🔊 ${esc(x.name)}</button></div>
+    <div class="rom">sound: ${esc(x.snd)}</div>
+    <div class="row"><button class="pill alt" data-p="${x.id}w" data-t="${esc(x.w)}">🔊 ${esc(x.w)} · ${esc(x.en)}</button></div></div>`).join("");
+  const v=D.k1.vow.map(x=>`<div class="card" id="c-${x.id}"><button class="big" data-p="${x.id}" data-t="${esc(x.syl)}" aria-label="Hear ${esc(x.syl)}">${x.j}</button>
+    <div class="row"><button class="pill" data-p="${x.id}" data-t="${esc(x.syl)}">🔊 ${esc(x.syl)}</button></div><div class="rom">says "${esc(x.snd)}"</div></div>`).join("");
+  $("#app").innerHTML=`<div class="sec">Part 1 · 14 consonants <button id="allc">▶ Play all</button></div><p class="muted">Tap the big letter to hear its name. Tap the word to hear the page's picture word.</p><div class="grid">${c}</div>
+  <div class="sec">Part 2 · 10 vowels <button id="allv">▶ Play all</button></div><p class="muted">A vowel is written with a silent ㅇ in front (ㅏ → 아), so you hear 아, 야, 어…</p><div class="grid">${v}</div>`;
+  $("#allc").onclick=()=>seq(D.k1.cons.flatMap(x=>{const card=$("#c-"+x.id);return[[x.id+"n",x.name,card],[x.id+"w",x.w,card]]}));
+  $("#allv").onclick=()=>seq(D.k1.vow.map(x=>[x.id,x.syl,$("#c-"+x.id)]));
+  bind()}
+
+function k2(){
+  let h="";D.k2.forEach((th,ti)=>{
+    h+=`<div class="sec">Theme ${ti+1} · ${esc(th.en)} <button class="pill" data-p="${th.id}" data-t="${esc(th.ko)}" style="background:var(--soft)">🔊 ${esc(th.ko)}</button><button data-all="${ti}">▶ Play all</button></div><div class="grid">`+
+    th.words.map(w=>`<div class="card" id="c-${w.id}"><button class="word" data-p="${w.id}" data-t="${esc(w.ko)}" aria-label="Hear ${esc(w.ko)}">${esc(w.ko)}</button>
+      <div class="rom">${esc(w.rom)} · ${esc(w.en)}</div>
+      <div class="row"><button class="pill alt" data-p="${w.id}s" data-t="${esc(w.s)}">🔊 ${esc(w.s)}</button>${w.ono?`<button class="pill ono" data-p="${w.id}o" data-t="${esc(w.ono)}">🔊 ${esc(w.ono)}</button>`:""}</div></div>`).join("")+`</div>`});
+  $("#app").innerHTML=`<p class="muted">Tap a word to hear it. Tap the blue button to hear it in a short sentence: <b>이건 ___예요 / 이에요.</b> means "This is a ___." (이에요 comes after a final consonant) Pink buttons are animal sounds from the book.</p>`+h+
+   `<div class="box" style="text-align:center;margin-top:18px"><button class="pill" data-p="gj" data-t="참 잘했어요!" style="font-size:18px;padding:10px 18px">🔊 참 잘했어요! (Great job!)</button></div>`;
+  document.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const th=D.k2[+b.dataset.all];seq(th.words.map(w=>[w.id,w.ko,$("#c-"+w.id)]))});
+  bind()}
+
+let G={};
+function game(){
+  $("#app").innerHTML=`<div class="box play"><b>Listen game</b><p class="muted" style="margin:4px 0 8px">Press the big button, listen, then tap the word or letter you heard. A grown-up can read the choices aloud for little ones.</p>
+  <div class="seg"><button data-g="k2" aria-pressed="true">Book 2 words</button><button data-g="k1" aria-pressed="false">Book 1 letters</button></div>
+  <button class="qbtn" id="q" aria-label="Play the sound">🔊</button><div class="opts" id="opts"></div><div class="stars" id="stars"></div><p class="muted" id="msg"></p></div>`;
+  G={set:"k2",score:0,n:0};
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{G.set=b.dataset.g;G.score=0;G.n=0;document.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x===b));next()});
+  $("#q").onclick=()=>{if(G.lock||!G.ans)return;play(G.ans.id,G.ans.t)};
+  next()}
+function pool(){return G.set==="k1"?D.k1.cons.map(x=>({id:x.id+"n",t:x.name,label:x.j})).concat(D.k1.vow.map(x=>({id:x.id,t:x.syl,label:x.j}))):D.k2.flatMap(th=>th.words).filter((w,i,a)=>a.findIndex(y=>y.ko===w.ko)===i).map(w=>({id:w.id,t:w.ko,label:w.ko}))}
+function next(){stop();const P=pool();const pick=()=>P[Math.floor(Math.random()*P.length)];
+  const ans=pick();let o=[ans];while(o.length<3){const x=pick();if(!o.some(y=>y.label===x.label))o.push(x)}o.sort(()=>Math.random()-.5);
+  G.ans=ans;G.lock=false;$("#msg").textContent=`Round ${G.n+1} of 10`;
+  $("#opts").innerHTML=o.map(x=>`<button data-o="${esc(x.label)}">${esc(x.label)}</button>`).join("");
+  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{if(G.lock)return;
+    if(b.dataset.o===G.ans.label){G.lock=true;b.classList.add("ok");G.score++;G.n++;$("#stars").textContent="⭐".repeat(G.score);
+      await play(G.ans.id,G.ans.t);await wait(500);
+      if(G.n>=10){$("#msg").textContent="All done! 참 잘했어요!";$("#opts").innerHTML=`<button style="grid-column:1/-1;font-size:20px" id="again">Play again</button>`;play("gj","참 잘했어요!");$("#again").onclick=()=>{G.score=0;G.n=0;$("#stars").textContent="";next()}}
+      else next()}
+    else{b.classList.add("no");b.disabled=true;play(G.ans.id,G.ans.t)}});
+  setTimeout(()=>play(ans.id,ans.t),300)}
+
+function bind(){document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{stop();const card=b.closest(".card");const r=runId;card&&card.classList.add("now");play(b.dataset.p,b.dataset.t).then(()=>{if(r===runId&&card)card.classList.remove("now")})})}
+function route(){stop();const t=(location.hash.slice(1)||"k1");const v=["k1","k2","game"].includes(t)?t:"k1";
+  document.querySelectorAll("[data-t]").forEach(b=>{if(b.getAttribute("role")==="tab")b.setAttribute("aria-selected",b.dataset.t===v)});
+  ({k1,k2,game})[v]()}
+document.querySelectorAll('[role="tab"]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});
+window.addEventListener("hashchange",route);
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{$("#app").innerHTML='<p class="muted">Could not load. Please reload the page.</p>'});
+</script>
+</body>
+</html>
